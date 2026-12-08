@@ -1,0 +1,45 @@
+services:
+  ai-dev-ide:
+    build:
+      context: .
+      dockerfile: Containerfile
+      args:
+        DEV_UID: "1000"
+        DEV_GID: "1000"
+
+    image: localhost/ai-dev-ide:1.0
+    container_name: ai-dev-ide
+
+    environment:
+      TZ: America/Santiago
+      DISPLAY: ":1"
+      VNC_GEOMETRY: "1600x900"
+      VNC_DEPTH: "24"
+      ANTIGRAVITY_AUTOSTART: "false"
+      ANTIGRAVITY_CONTINUE_IN_WSL: "true"
+      VSCODE_AUTOSTART: "false"
+      CLAUDE_CODE_AUTOSTART: "false"
+
+    ports:
+      - "127.0.0.1:6080:6080"
+
+    volumes:
+      - ./workspace:/workspace:rw
+      - ai_dev_ide_home:/home/developer
+
+    shm_size: "1gb"
+
+    # Salud de la infraestructura gráfica. El estado de las herramientas se valida aparte.
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:6080/vnc.html >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+    restart: unless-stopped
+    stop_grace_period: 20s
+
+volumes:
+  ai_dev_ide_home:
+    name: ai_dev_ide_home

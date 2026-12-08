@@ -1,0 +1,21 @@
+# Variables de entorno y secretos locales
+.env
+.env.*
+!.env.example
+
+# Diagnósticos y logs locales del contenedor
+logs/
+
+# Notas locales y prompts auxiliares
+leeme.txt
+prompts/
+
+# Artefactos temporales y de herramientas
+*.tmp
+*.log
+*.bak
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.playwright-cli/

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=VSCode
+GenericName=Code Editor
+Comment=Visual Studio Code - Code editing redefined
+Exec=/usr/local/bin/start-vscode-v1.0
+Icon=code
+Terminal=false
+Categories=Development;IDE;TextEditor;
+StartupNotify=true
+MimeType=text/plain;text/x-python;text/x-javascript;text/x-typescript;application/json;application/x-shellscript;

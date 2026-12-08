@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Antigravity IDE
+GenericName=AI Development IDE
+Comment=Google Antigravity IDE for AI-assisted development
+Exec=/usr/local/bin/antigravity-ide %F
+Icon=antigravity-ide
+Terminal=false
+Categories=Development;IDE;
+StartupNotify=true
+MimeType=text/plain;text/x-python;text/x-javascript;text/x-typescript;application/json;

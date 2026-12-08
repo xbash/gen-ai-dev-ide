@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Claude Code
+GenericName=AI Coding Assistant
+Comment=Anthropic Claude Code - AI-powered coding assistant
+Exec=xfce4-terminal --title="Claude Code" --working-directory=/workspace --command="bash -c 'echo \"Bienvenido a Claude Code. Escribe claude para iniciar.\"; exec bash'"
+Icon=terminal
+Terminal=false
+Categories=Development;AI;
+StartupNotify=true
